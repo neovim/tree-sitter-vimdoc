@@ -12,9 +12,6 @@
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
-const WS = ' \\t\\r\\n';
-const re = (s) => new RegExp(s.replaceAll('WS', WS));
-
 export default grammar({
   name: 'vimdoc',
 
@@ -49,35 +46,32 @@ export default grammar({
   ],
 
   rules: {
-    // Section: heading block, plus everything up to the next heading of the same or higher level.
-    help_file: ($) => repeat(choice($._plain, ...sections($, 1))),
-    _plain: ($) => choice($.block, $.modeline),
-    ...Object.fromEntries([1, 2, 3].flatMap((n) => [
-      [`_section${n}`, ($) => prec.right(seq(
-        alias($[`_block${n}`], $.block),
-        repeat(choice($._plain, ...sections($, n + 1))),
-      ))],
-      [`_block${n}`, ($) => seq(
-        alias($[`_line${n}`], $.line),
-        repeat($.line),
-        repeat($.line_li),
-        $._end,
-      )],
-      [`_line${n}`, ($) => seq($[`h${n}`], $._eol)],
-    ])),
-    // `block` and `line` starting with h1/h2/h3 are separate rules, so that they can start a
-    // section.
-    // End of block: blank line, EOF, modeline, or after the "<" that terminates a codeblock.
-    _end: ($) => seq(optional(alias($._code_close, '<')), $._block_end),
-    modeline: () => token(prec(1, /vim:[^\r\n]+/)),
+    // Section: block starting with a heading, plus everything up to the next heading of the same or
+    // higher level. _level<n> is what can follow in a section of level n-1.
+    help_file: ($) => repeat($._level1),
+    _level1: ($) => choice(alias($._section1, $.section), $._level2),
+    _level2: ($) => choice(alias($._section2, $.section), $._level3),
+    _level3: ($) => choice(alias($._section3, $.section), $._level4),
+    _level4: ($) => choice($.block, $.modeline),
+    _section1: ($) => prec.right(seq(alias($._block1, $.block), repeat($._level2))),
+    _section2: ($) => prec.right(seq(alias($._block2, $.block), repeat($._level3))),
+    _section3: ($) => prec.right(seq(alias($._block3, $.block), repeat($._level4))),
+    _block1: ($) => seq(alias($._line1, $.line), optional($._lines), $._end),
+    _block2: ($) => seq(alias($._line2, $.line), optional($._lines), $._end),
+    _block3: ($) => seq(alias($._line3, $.line), optional($._lines), $._end),
+    _line1: ($) => seq($.h1, $._eol),
+    _line2: ($) => seq($.h2, $._eol),
+    _line3: ($) => seq($.h3, $._eol),
 
-    block: ($) => seq(
-      choice(
-        seq(repeat1($.line), repeat($.line_li)),
-        repeat1($.line_li),
-      ),
-      $._end,
+    // Defined before `block`, otherwise node-types.json says that its children are optional.
+    _lines: ($) => choice(
+      seq(repeat1($.line), repeat($.line_li)),
+      repeat1($.line_li),
     ),
+    block: ($) => seq($._lines, $._end),
+    // Blank line, EOF, modeline, or after the "<" that terminates a codeblock.
+    _end: ($) => seq(optional(alias($._code_close, '<')), $._block_end),
+    modeline: () => /vim:[^\r\n]+/,
 
     // Lines.
     line: ($) => choice(
@@ -109,46 +103,42 @@ export default grammar({
     // Line ending with "~".
     column_heading: ($) => seq(alias($._content, $.heading), alias($._tilde, $.delimiter)),
     // Tags before the title belong to `heading`; tags after it don't.
-    _title: ($) => choice(
-      alias($._tags, $.heading),
-      seq(alias($._name, $.heading), optional(seq($.tag, repeat($._atom)))),
-    ),
-    _name: ($) => seq(optional($._tags), repeat1($._inline)),
+    _title: ($) => seq(alias($._name, $.heading), repeat($._atom)),
+    _name: ($) => prec.right(choice(
+      seq($._tags, repeat($._inline)),
+      repeat1($._inline),
+    )),
 
     // Inline.
     _atom: ($) => choice($.tag, $._inline),
     _inline: ($) => choice(
       $.word, $.taglink, $.optionlink, $.codespan, $.argument, $.optional,
       $.keycode, $.url, $.note),
-    // Some punctuation is always (and "/", ")", … only at the start) a separate word.
-    word: () => choice(token(prec(-1, re('[^.,(\\[~WS]+'))), /[.,()\[\]~>\/]/),
-    tag: ($) => span($._tag_open, '*', re('[^*WS]+'), $),
-    _heading_tag: ($) => span($._heading_tag_open, '*', re('[^*WS]+'), $),
-    taglink: ($) => span($._taglink_open, '|', re('[^|WS]+'), $),
-    optionlink: ($) => span($._optionlink_open, "'", re("[^'WS]+"), $),
-    codespan: ($) => span($._codespan_open, '`', /[^`\t\r\n]+/, $),
-    argument: ($) => seq(span($._argument_open, '{', re('[^}WS]+'), $, '}'),
-      optional(token.immediate('?'))),
-    optional: ($) => span($._optional_open, '[', re('[^\\]WS]+'), $, ']'),
+    // Leading punctuation is a separate word, so that it does not hide a following node: "|a|/|b|".
+    word: () => choice(token(prec(-1, /[^.,(\[~ \t\r\n]+/)), /[.,()\[\]~>\/]/),
+    tag: ($) => span($, $._tag_open, '*', /[^*]+/),
+    _heading_tag: ($) => span($, $._heading_tag_open, '*', /[^*]+/),
+    taglink: ($) => span($, $._taglink_open, '|', /[^|]+/),
+    optionlink: ($) => span($, $._optionlink_open, "'", /[^']+/),
+    codespan: ($) => span($, $._codespan_open, '`', /[^`]+/),
+    argument: ($) => seq(
+      span($, $._argument_open, '{', /[^}]+/, '}'),
+      optional(token.immediate('?')),
+    ),
+    optional: ($) => span($, $._optional_open, '[', /[^\]]+/, ']'),
     // Excludes trailing punctuation, and "]" anywhere (for markdown hyperlinks).
-    url: ($) => field('text', alias(re('https?:\\/\\/[^\\]WS]*[^)\\].,:~WS]'), $.word)),
+    url: ($) => field('text', alias(/https?:\/\/[^\] \t\r\n]*[^)\].,:~ \t\r\n]/, $.word)),
     note: () => choice('Note:', 'NOTE:', 'Notes:', 'Warning:', 'WARNING:',
       'Deprecated', 'DEPRECATED:'),
     keycode: () => choice(
-      /<[-a-zA-Z0-9_]+>/, /<[SCMAD]-.>/,
-      /CTRL-./, /CTRL-SHIFT-./, /CTRL-(Break|PageUp|PageDown|Insert|Del)/, 'CTRL-{char}',
-      /META-./, /ALT-./,
+      /<[-a-zA-Z0-9_]+>/, /<[SCMAD]-.>/, /(CTRL|CTRL-SHIFT|META|ALT)-./,
+      /CTRL-(Break|PageUp|PageDown|Insert|Del)/, 'CTRL-{char}',
     ),
   },
 });
 
-/** Sections of level `n` or deeper. */
-function sections($, n) {
-  return [1, 2, 3].filter((i) => i >= n).map((i) => alias($[`_section${i}`], $.section));
-}
-
-/** Delimited text; `open` is an external token. */
-function span(open, delim, text, $, close = delim) {
+/** Delimited text. The scanner only matches `open` if `close` follows, so `text` can be lax. */
+function span($, open, delim, text, close = delim) {
   return seq(
     alias(open, delim),
     field('text', alias(token.immediate(text), $.word)),
