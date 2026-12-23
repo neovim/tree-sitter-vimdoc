@@ -35,27 +35,12 @@
     }
   },
   {
-    "type": "code",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "line",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "codeblock",
     "named": true,
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "code",
@@ -136,6 +121,10 @@
           "named": true
         },
         {
+          "type": "optional",
+          "named": true
+        },
+        {
           "type": "optionlink",
           "named": true
         },
@@ -191,6 +180,10 @@
           "named": true
         },
         {
+          "type": "optional",
+          "named": true
+        },
+        {
           "type": "optionlink",
           "named": true
         },
@@ -242,6 +235,10 @@
           "named": true
         },
         {
+          "type": "optional",
+          "named": true
+        },
+        {
           "type": "optionlink",
           "named": true
         },
@@ -259,6 +256,25 @@
         },
         {
           "type": "word",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "h4",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "heading",
+          "named": true
+        },
+        {
+          "type": "tag",
           "named": true
         }
       ]
@@ -286,6 +302,10 @@
         },
         {
           "type": "note",
+          "named": true
+        },
+        {
+          "type": "optional",
           "named": true
         },
         {
@@ -326,6 +346,10 @@
         },
         {
           "type": "modeline",
+          "named": true
+        },
+        {
+          "type": "section",
           "named": true
         }
       ]
@@ -373,11 +397,19 @@
           "named": true
         },
         {
+          "type": "h4",
+          "named": true
+        },
+        {
           "type": "keycode",
           "named": true
         },
         {
           "type": "note",
+          "named": true
+        },
+        {
+          "type": "optional",
           "named": true
         },
         {
@@ -420,6 +452,10 @@
           "named": true
         },
         {
+          "type": "line_li",
+          "named": true
+        },
+        {
           "type": "prefix",
           "named": true
         }
@@ -430,6 +466,22 @@
     "type": "note",
     "named": true,
     "fields": {}
+  },
+  {
+    "type": "optional",
+    "named": true,
+    "fields": {
+      "text": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "word",
+            "named": true
+          }
+        ]
+      }
+    }
   },
   {
     "type": "optionlink",
@@ -445,6 +497,29 @@
           }
         ]
       }
+    }
+  },
+  {
+    "type": "section",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "block",
+          "named": true
+        },
+        {
+          "type": "modeline",
+          "named": true
+        },
+        {
+          "type": "section",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -505,27 +580,7 @@
     "named": false
   },
   {
-    "type": "'|'",
-    "named": false
-  },
-  {
-    "type": "(",
-    "named": false
-  },
-  {
-    "type": ")",
-    "named": false
-  },
-  {
     "type": "*",
-    "named": false
-  },
-  {
-    "type": ",",
-    "named": false
-  },
-  {
-    "type": ".",
     "named": false
   },
   {
@@ -585,6 +640,10 @@
     "named": false
   },
   {
+    "type": "code",
+    "named": true
+  },
+  {
     "type": "delimiter",
     "named": true
   },
@@ -601,15 +660,7 @@
     "named": true
   },
   {
-    "type": "word",
-    "named": false
-  },
-  {
     "type": "{",
-    "named": false
-  },
-  {
-    "type": "{}",
     "named": false
   },
   {
@@ -618,10 +669,6 @@
   },
   {
     "type": "}",
-    "named": false
-  },
-  {
-    "type": "~",
     "named": false
   }
 ]

@@ -56,8 +56,8 @@ Hello |world| hello
       (taglink
         (word))
       (word)
-      (word)
-      (word)
+      (optional
+        (word))
       (word))
     (line
       (taglink
@@ -112,8 +112,6 @@ Note: ":autocmd" can...
     (line
       (word)
       (word)
-      (ERROR
-        (word))
       (word)
       (word))
     (line
@@ -143,8 +141,7 @@ Note: ":autocmd" can...
           (word))
         (word)
         (word)
-        (word))
-      (line)))
+        (word))))
   (block
     (line
       (note)

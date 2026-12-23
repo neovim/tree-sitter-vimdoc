@@ -13,20 +13,25 @@ vimdoc's endless quirks.
 Overview
 --------
 
-- `block` is the main top-level node, delimited by blank line(s) or any line
-  starting with `<` (codeblock terminator).
+- Whitespace and newlines are not part of any node, except in `code`. What they
+  mean (end of line, block, listitem, …) is decided in `src/scanner.c`.
+- `section`: a `block` starting with a heading (`h1`, `h2`, `h3`), and everything
+  up to the next heading of the same or higher level.
+  - Contains `block` nodes and nested `section` nodes.
+- `block` is the main node, delimited by blank line(s) or any line starting with
+  `<` (codeblock terminator).
   - Contains `line` and `line_li` nodes.
 - `line`:
   - Contains atoms (words, tags, taglinks, …)
-  - Contains headings (`h1`, `h2`, `h3`, `column_heading`).
+  - Contains headings (`h1`, `h2`, `h3`, `h4`, `column_heading`).
 - `line_li` ("listitem", [`:help help-list`][help-list]):
   - Lines starting with `-`/`•`/`[0-9].` (_not_ `+`/`*`) are listitems.
   - Use the `prefix` node to detect if the listitem is ordered (numbered) or
     unordered.
-  - Consumes lines (incl. codeblocks) until blank line, `<` line, or next
-    listitem.
-    - Except: `<` followed by indented text (on the same or next line) is
-      skipped, so the listitem continues after its codeblock:
+  - Consumes lines (incl. codeblocks) until blank line, `<` followed by
+    unindented text, or next listitem that is not indented further.
+    - `<` followed by indented text (on the same or next line) continues the
+      listitem after its codeblock:
       ```
       - foo: >
           code
@@ -37,17 +42,20 @@ Overview
       - bar
       ```
   - Contains a codeblock not preceded by a blank line.
-  - Nesting is ignored: indented listitems are parsed as siblings. Consumers can
-    check leading whitespace to decide nesting.
+  - Contains nested listitems (indented further than the listitem itself).
 - `codeblock` ([`:help help-codeblock`][help-codeblock]):
   - Contained by `line` or `line_li`, because ">" can start a codeblock at the
     end of any line.
-  - Contains `line` nodes without `word` nodes: it's just the full raw text
-    line including whitespace. This is somewhat dictated by its "preformatted"
-    nature; parsing the contents would require loading a "child" language
-    (injection). See [#2](https://github.com/neovim/tree-sitter-vimdoc/issues/2).
+  - Contains a single `code` node: the raw text including indentation and the
+    final newline. This is somewhat dictated by its "preformatted" nature;
+    parsing the contents would require loading a "child" language (injection).
+    See [#2](https://github.com/neovim/tree-sitter-vimdoc/issues/2).
+  - A blank line after the code ends the `block`.
   - The terminating `<` (and any following whitespace) is discarded (anonymous).
-- `h1`, `h2`, `h3`, `column_heading` ([`:help help-heading`][help-heading])
+- `h1`, `h2`, `h3`, `h4`, `column_heading` ([`:help help-heading`][help-heading])
+  - `h4` is a "tag heading": text followed by tag(s) at the end of the line, after
+    a tab or ≥2 spaces.
+- `optional`: `[text]` without whitespace, e.g. `[count]`.
 
 ### Tables
 
@@ -108,17 +116,12 @@ end
 Known issues
 ------------
 
-- TODO: `h4` "tag heading" https://github.com/neovim/tree-sitter-vimdoc/issues/110
-- Input must end with newline/EOL (`\n`). Grammar does not support files without EOL.
-- Input must end with a blank line. Though this doesn't seem to matter in practice.
 - Any line starting with `1.` (or other number) is treated as a listitem, even
   if the first line of its `block` is not a listitem. Example:
   ```
   Foo was 0, not
   1. Uh oh.
   ```
-- The spec requires a space before the codeblock `>`, but the grammar also
-  accepts a tab. Example: `:help lcs-tab`.
 - `url` cannot contain a closing bracket `]` anywhere in the URL. (Workaround:
   URL-encode the bracket.) This is a tradeoff so that markdown hyperlinks work:
   ```

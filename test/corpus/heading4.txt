@@ -1,0 +1,96 @@
+================================================================================
+h4: text followed by tags at EOL
+================================================================================
+nvim_foo({a}, [count])                  *nvim_foo()* *nvim-foo*
+    Does foo.
+
+:cmd	*:cmd*
+    Runs cmd.
+
+--------------------------------------------------------------------------------
+
+(help_file
+  (block
+    (line
+      (h4
+        (heading
+          (word)
+          (word)
+          (argument
+            (word))
+          (word)
+          (optional
+            (word))
+          (word))
+        (tag
+          (word))
+        (tag
+          (word))))
+    (line
+      (word)
+      (word)
+      (word)))
+  (block
+    (line
+      (h4
+        (heading
+          (word))
+        (tag
+          (word))))
+    (line
+      (word)
+      (word)
+      (word))))
+
+================================================================================
+NOT an h4: single space, text after tag, only tags
+================================================================================
+See the *foo* tag.
+text  *foo* text
+text *foo*
+        *foo*  *bar*
+
+--------------------------------------------------------------------------------
+
+(help_file
+  (block
+    (line
+      (word)
+      (word)
+      (tag
+        (word))
+      (word)
+      (word))
+    (line
+      (word)
+      (tag
+        (word))
+      (word))
+    (line
+      (word)
+      (tag
+        (word)))
+    (line
+      (tag
+        (word))
+      (tag
+        (word)))))
+
+================================================================================
+h4: only the last tags count
+================================================================================
+a  *b*  c  *d*
+
+--------------------------------------------------------------------------------
+
+(help_file
+  (block
+    (line
+      (h4
+        (heading
+          (word)
+          (tag
+            (word))
+          (word))
+        (tag
+          (word))))))

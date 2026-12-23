@@ -1,0 +1,176 @@
+================================================================================
+sections: nested by heading level
+================================================================================
+Intro
+
+==============================================================================
+One                                                     *one*
+
+text
+
+------------------------------------------------------------------------------
+Sub                                                     *sub*
+
+HEADING                                                 *heading*
+
+text
+
+ANOTHER HEADING
+
+==============================================================================
+Two                                                     *two*
+
+HEADING IN TWO
+
+text
+ vim:tw=78:ts=8:
+
+--------------------------------------------------------------------------------
+
+(help_file
+  (block
+    (line
+      (word)))
+  (section
+    (block
+      (line
+        (h1
+          (delimiter)
+          (heading
+            (word))
+          (tag
+            (word)))))
+    (block
+      (line
+        (word)))
+    (section
+      (block
+        (line
+          (h2
+            (delimiter)
+            (heading
+              (word))
+            (tag
+              (word)))))
+      (section
+        (block
+          (line
+            (h3
+              (heading)
+              (tag
+                (word)))))
+        (block
+          (line
+            (word))))
+      (section
+        (block
+          (line
+            (h3
+              (heading)))))))
+  (section
+    (block
+      (line
+        (h1
+          (delimiter)
+          (heading
+            (word))
+          (tag
+            (word)))))
+    (section
+      (block
+        (line
+          (h3
+            (heading))))
+      (block
+        (line
+          (word)))
+      (modeline))))
+
+================================================================================
+h3: single letters, numbers, not a keycode
+================================================================================
+C CODE
+
+A NUMBER OF LINES                       *number*
+
+1.2 SPECIAL ARGUMENTS                   *special*
+
+.SUG FILE
+
+CONTROL-FLOW                            *control-flow*
+
+CTRL-X                                  *CTRL-X*
+
+0 CTRL-D                                *0_CTRL-D*
+
+I
+
+--------------------------------------------------------------------------------
+
+(help_file
+  (section
+    (block
+      (line
+        (h3
+          (heading)))))
+  (section
+    (block
+      (line
+        (h3
+          (heading)
+          (tag
+            (word))))))
+  (section
+    (block
+      (line
+        (h3
+          (heading)
+          (tag
+            (word))))))
+  (section
+    (block
+      (line
+        (h3
+          (heading)))))
+  (section
+    (block
+      (line
+        (h3
+          (heading)
+          (tag
+            (word)))))
+    (block
+      (line
+        (h4
+          (heading
+            (keycode))
+          (tag
+            (word)))))
+    (block
+      (line
+        (h4
+          (heading
+            (word)
+            (keycode))
+          (tag
+            (word)))))
+    (block
+      (line
+        (word)))))
+
+================================================================================
+no heading: ruler without title
+================================================================================
+==============
+
+--------------
+
+--------------------------------------------------------------------------------
+
+(help_file
+  (block
+    (line
+      (word)))
+  (block
+    (line
+      (word))))
