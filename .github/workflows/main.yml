@@ -24,9 +24,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Set up tree-sitter
-        uses: tree-sitter/setup-action@v2
-        with:
-          install-lib: false
+        uses: tree-sitter/setup-action/cli@v2
 
       - name: Run tests
         uses: tree-sitter/parser-test-action@v3
@@ -41,6 +39,26 @@ jobs:
       - name: Parse corpus
         uses: tree-sitter/parse-action@v5
         with:
-          files: |-
-            .tests/neovim/runtime/doc/*.txt
-            !.tests/neovim/runtime/doc/xxx.txt
+          files: .tests/neovim/runtime/doc/*.txt
+
+  fuzz:
+    name: Fuzz scanner
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+
+      - name: Check for scanner changes
+        id: scanner
+        run: |-
+          if git diff --quiet HEAD^ -- src/scanner.c; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run the fuzzer
+        uses: tree-sitter/fuzz-action@v4
+        if: steps.scanner.outputs.changed == 'true'
