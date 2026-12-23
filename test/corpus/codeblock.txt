@@ -24,15 +24,13 @@ block3:
   (block
     (line
       (codeblock
-        (code
-          (line)))))
+        (code))))
   (block
     (line
       (word))
     (line
       (codeblock
-        (code
-          (line)))))
+        (code))))
   (block
     (line
       (word)))
@@ -41,8 +39,7 @@ block3:
       (word))
     (line
       (codeblock
-        (code
-          (line)))))
+        (code))))
   (block
     (line
       (word))))
@@ -76,10 +73,7 @@ text
       (word)
       (word)
       (codeblock
-        (code
-          (line)
-          (line)
-          (line)))))
+        (code))))
   (block
     (line
       (word)
@@ -96,10 +90,7 @@ text
       (word))
     (line
       (codeblock
-        (code
-          (line)
-          (line)
-          (line)))))
+        (code))))
   (block
     (line
       (word))))
@@ -127,8 +118,7 @@ This code is in Vimscript: >vim
       (word)
       (codeblock
         (language)
-        (code
-          (line)))))
+        (code))))
   (block
     (line
       (word)
@@ -138,8 +128,7 @@ This code is in Vimscript: >vim
       (word)
       (codeblock
         (language)
-        (code
-          (line))))))
+        (code)))))
 
 ================================================================================
 codeblock with implicit stop
@@ -172,46 +161,45 @@ H3 HEADLINE *foo*
   (block
     (line
       (codeblock
-        (code
-          (line)
-          (line)
-          (line))))
-    (line
-      (h1
-        (delimiter)
-        (heading
-          (word))
-        (tag
-          (word))))
-    (line
-      (word)))
-  (block
-    (line
-      (word)))
-  (block
-    (line
-      (codeblock
-        (code
-          (line)
-          (line))))
-    (line
-      (h2
-        (delimiter)
-        (heading
-          (word))
-        (tag
-          (word)))))
-  (block
-    (line
-      (codeblock
-        (code
-          (line)
-          (line))))
-    (line
-      (h3
-        (heading)
-        (tag
-          (word))))))
+        (code))))
+  (section
+    (block
+      (line
+        (h1
+          (delimiter)
+          (heading
+            (word))
+          (tag
+            (word))))
+      (line
+        (word)))
+    (block
+      (line
+        (word)))
+    (block
+      (line
+        (codeblock
+          (code))))
+    (section
+      (block
+        (line
+          (h2
+            (delimiter)
+            (heading
+              (word))
+            (tag
+              (word)))))
+      (block
+        (line
+          (codeblock
+            (code))))
+      (section
+        (block
+          (line
+            (h3
+              (heading)
+              (tag
+                (word)))))))))
 
 ================================================================================
 codeblock with empty lines
@@ -237,16 +225,7 @@ x
     (line
       (word)
       (codeblock
-        (code
-          (line)
-          (line)
-          (line)
-          (line)
-          (line)
-          (line)
-          (line)
-          (line)
-          (line))))
+        (code)))
     (line
       (word))))
 
@@ -277,21 +256,12 @@ tricky
   (block
     (line
       (codeblock
-        (code
-          (line)
-          (line)
-          (line)))))
+        (code))))
   (block
     (line
       (word)
       (codeblock
-        (code
-          (line)
-          (line)
-          (line)
-          (line)
-          (line)
-          (line)))))
+        (code))))
   (block
     (line
       (word))))
@@ -321,9 +291,7 @@ To test for a non-empty string, use empty(): >
       (word)
       (word)
       (codeblock
-        (code
-          (line)
-          (line))))
+        (code)))
     (line
       (word)
       (word)
@@ -348,9 +316,7 @@ To test for a non-empty string, use empty(): >
       (word)
       (word)
       (codeblock
-        (code
-          (line)
-          (line))))
+        (code)))
     (line
       (word)
       (word)
@@ -365,8 +331,7 @@ To test for a non-empty string, use empty(): >
       (word)
       (word)
       (codeblock
-        (code
-          (line))))))
+        (code)))))
 
 ================================================================================
 codeblock stop and start on same line
@@ -392,14 +357,12 @@ codeblock stop and start on same line
     (line
       (word)
       (codeblock
-        (code
-          (line)))))
+        (code))))
   (block
     (line
       (word)
       (codeblock
-        (code
-          (line)))))
+        (code))))
   (block
     (line
       (tag
@@ -407,8 +370,8 @@ codeblock stop and start on same line
     (line
       (word)
       (word)
-      (word)
-      (word))
+      (optional
+        (word)))
     (line
       (argument
         (word))))
@@ -416,9 +379,7 @@ codeblock stop and start on same line
     (line
       (word)
       (codeblock
-        (code
-          (line)
-          (line))))))
+        (code)))))
 
 ================================================================================
 NOT codeblock: whitespace after ">"

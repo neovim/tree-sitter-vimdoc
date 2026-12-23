@@ -29,54 +29,50 @@ li continues
         (word)
         (word)
         (word))
-      (line))
-    (line_li
-      (prefix)
-      (line
-        (word)
-        (word))
-      (line))
-    (line_li
-      (prefix)
-      (line
-        (word)
-        (word))
-      (line)
-      (line
-        (word)
-        (word)
-        (word)
-        (word)
-        (word)
-        (word))
-      (line
-        (optionlink
+      (line_li
+        (prefix)
+        (line
+          (word)
+          (word)))
+      (line_li
+        (prefix)
+        (line
+          (word)
           (word))
-        (word)
-        (taglink
-          (word))))
-    (line_li
-      (prefix)
-      (line
-        (word)
-        (word)
-        (word)
-        (word)
-        (word)
-        (word)
-        (word)
-        (word))
-      (line)
-      (line
-        (word)
-        (word)))
-    (line_li
-      (prefix)
-      (line
-        (argument
+        (line
+          (word)
+          (word)
+          (word)
+          (word)
+          (word)
           (word))
+        (line
+          (optionlink
+            (word))
+          (word)
+          (taglink
+            (word)))))
+    (line_li
+      (prefix)
+      (line
+        (word)
+        (word)
+        (word)
+        (word)
+        (word)
+        (word)
+        (word)
+        (word)
         (word))
-      (line)))
+      (line
+        (word)
+        (word))
+      (line_li
+        (prefix)
+        (line
+          (argument
+            (word))
+          (word)))))
   (block
     (line_li
       (prefix)
@@ -84,32 +80,28 @@ li continues
         (word)
         (word)
         (word))
-      (line))
+      (line_li
+        (prefix)
+        (line
+          (tag
+            (word))
+          (word)
+          (tag
+            (word)))))
     (line_li
       (prefix)
       (line
-        (tag
+        (word)
+        (word)
+        (word))
+      (line_li
+        (prefix)
+        (line
           (word))
-        (word)
-        (tag
-          (word)))
-      (line))
-    (line_li
-      (prefix)
-      (line
-        (word)
-        (word)
-        (word))
-      (line))
-    (line_li
-      (prefix)
-      (line
-        (word))
-      (line)
-      (line
-        (word))
-      (line
-        (word)))))
+        (line
+          (word))
+        (line
+          (word))))))
 
 ================================================================================
 listitem with codeblock
@@ -152,40 +144,32 @@ w7
         (word)
         (word))
       (codeblock
-        (code
-          (line))))
-    (line_li
-      (prefix)
-      (line
-        (word)
-        (word)
-        (word)
-        (word))
-      (line))
+        (code))
+      (line_li
+        (prefix)
+        (line
+          (word)
+          (word)
+          (word)
+          (word))))
     (line_li
       (prefix)
       (line
         (word)
         (word))
-      (line)
       (line
         (word)
         (codeblock
-          (code
-            (line)
-            (line)
-            (line)))))
-    (line_li
-      (prefix)
-      (line
-        (word))
-      (line))
+          (code)))
+      (line_li
+        (prefix)
+        (line
+          (word))))
     (line_li
       (prefix)
       (line
         (word)
         (word))
-      (line)
       (line
         (codespan
           (word))
@@ -198,25 +182,21 @@ w7
       (prefix)
       (line
         (word))
-      (line)
       (line
         (codeblock
-          (code
-            (line))))
+          (code)))
       (line
         (word)
         (codeblock
-          (code
-            (line))))
-      (line
-        (word)))
-    (line_li
-      (prefix)
+          (code)))
       (line
         (word))
-      (codeblock
-        (code
-          (line)))))
+      (line_li
+        (prefix)
+        (line
+          (word))
+        (codeblock
+          (code)))))
   (block
     (line
       (word))))
@@ -253,27 +233,23 @@ listitems + lines without blank lines
       (line
         (word)
         (taglink
-          (word)))
-      (line))
+          (word))))
     (line_li
       (prefix)
       (line
         (word)
         (taglink
-          (word)))
-      (line))
+          (word))))
     (line_li
       (prefix)
       (line
         (word)
         (taglink
-          (word)))
-      (line))
+          (word))))
     (line_li
       (prefix)
       (line
         (word))
-      (line)
       (line
         (argument
           (word))
@@ -301,8 +277,7 @@ listitem tricky
       (line
         (word)
         (word)
-        (word))
-      (line)))
+        (word))))
   (block
     (line
       (word)
@@ -313,21 +288,17 @@ listitem tricky
       (line
         (word)
         (word)
-        (word))
-      (line))
+        (word)))
     (line_li
       (prefix)
       (line
         (word)
         (word)
-        (word))
-      (line))
+        (word)))
     (line_li
       (prefix)
       (line
-        (word))
-      (line))))
-
+        (word)))))
 
 ================================================================================
 numbered listitem
@@ -358,7 +329,6 @@ numbered listitem
         (word)
         (word)
         (word))
-      (line)
       (line
         (word)
         (word)))
@@ -367,38 +337,34 @@ numbered listitem
       (line
         (word)
         (word)
-        (word))
-      (line))
-    (line_li
-      (prefix)
-      (line
-        (word))
-      (line))
-    (line_li
-      (prefix)
-      (line
-        (word))
-      (line)
-      (line
-        (word)
         (word)))
     (line_li
       (prefix)
       (line
         (word))
-      (line)
+      (line_li
+        (prefix)
+        (line
+          (word))
+        (line
+          (word)
+          (word))
+        (line_li
+          (prefix)
+          (line
+            (word))
+          (line
+            (word)
+            (word))))))
+  (block
+    (line_li
+      (prefix)
       (line
         (word)
         (word))))
   (block
-    (line_li
-      (prefix)
-      (line
-        (word)
-        (word))
-      (line)))
-  (block
     (line
+      (word)
       (word)
       (word)
       (word)
@@ -408,8 +374,7 @@ numbered listitem
       (prefix)
       (line
         (word)
-        (word))
-      (line))))
+        (word)))))
 
 ================================================================================
 NOT listitem (FIXME)
@@ -438,8 +403,7 @@ block1 line1
     (line_li
       (prefix)
       (line
-        (word))
-      (line)))
+        (word))))
   (block
     (line
       (word)
@@ -448,8 +412,7 @@ block1 line1
       (prefix)
       (line
         (word)
-        (word))
-      (line)))
+        (word))))
   (block
     (line
       (word)
@@ -458,14 +421,12 @@ block1 line1
       (prefix)
       (line
         (word)
-        (word))
-      (line))
+        (word)))
     (line_li
       (prefix)
       (line
         (word)
-        (word))
-      (line)))
+        (word))))
   (block
     (line
       (word)
@@ -474,11 +435,9 @@ block1 line1
       (prefix)
       (line
         (word)
-        (word))
-      (line))
+        (word)))
     (line_li
       (prefix)
       (line
         (word)
-        (word))
-      (line))))
+        (word)))))

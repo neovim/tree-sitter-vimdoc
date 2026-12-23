@@ -1,0 +1,130 @@
+================================================================================
+listitems nested by indentation
+================================================================================
+- a
+  continued
+  • b
+    1. c
+    2. d
+  • e
+- f
+
+--------------------------------------------------------------------------------
+
+(help_file
+  (block
+    (line_li
+      (prefix)
+      (line
+        (word))
+      (line
+        (word))
+      (line_li
+        (prefix)
+        (line
+          (word))
+        (line_li
+          (prefix)
+          (line
+            (word)))
+        (line_li
+          (prefix)
+          (line
+            (word))))
+      (line_li
+        (prefix)
+        (line
+          (word))))
+    (line_li
+      (prefix)
+      (line
+        (word)))))
+
+================================================================================
+nested listitems with codeblocks
+================================================================================
+- a
+  • b: >lua
+      x = 1
+<
+    still b
+  • c: >
+      y
+<
+  • d
+- e: >
+    z
+<
+- f
+
+--------------------------------------------------------------------------------
+
+(help_file
+  (block
+    (line_li
+      (prefix)
+      (line
+        (word))
+      (line_li
+        (prefix)
+        (line
+          (word))
+        (codeblock
+          (language)
+          (code))
+        (line
+          (word)
+          (word)))
+      (line_li
+        (prefix)
+        (line
+          (word))
+        (codeblock
+          (code)))
+      (line_li
+        (prefix)
+        (line
+          (word))))
+    (line_li
+      (prefix)
+      (line
+        (word))
+      (codeblock
+        (code)))
+    (line_li
+      (prefix)
+      (line
+        (word)))))
+
+================================================================================
+"<" and unindented text ends all listitems
+================================================================================
+- a
+  - b: >
+      x
+<
+vim.foo is not a modeline
+
+--------------------------------------------------------------------------------
+
+(help_file
+  (block
+    (line_li
+      (prefix)
+      (line
+        (word))
+      (line_li
+        (prefix)
+        (line
+          (word))
+        (codeblock
+          (code)))))
+  (block
+    (line
+      (word)
+      (word)
+      (word)
+      (word)
+      (word)
+      (word)
+      (word))))

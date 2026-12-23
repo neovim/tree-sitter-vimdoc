@@ -12,22 +12,23 @@ Text
 --------------------------------------------------------------------------------
 
 (help_file
-  (block
-    (line
-      (h3
-        (heading))))
-  (block
-    (line
-      (word)))
-  (block
-    (line
-      (column_heading
-        (heading
-          (word)
-          (word))
-        (delimiter)))
-    (line
-      (word))))
+  (section
+    (block
+      (line
+        (h3
+          (heading))))
+    (block
+      (line
+        (word)))
+    (block
+      (line
+        (column_heading
+          (heading
+            (word)
+            (word))
+          (delimiter)))
+      (line
+        (word)))))
 
 ================================================================================
 h3 (uppercase) heading, multiple words
@@ -42,17 +43,19 @@ USING A COUNT
 --------------------------------------------------------------------------------
 
 (help_file
-  (block
-    (line
-      (h3
-        (heading))))
-  (block
-    (line
-      (h3
-        (heading))))
-  (block
-    (line
-      (word))))
+  (section
+    (block
+      (line
+        (h3
+          (heading)))))
+  (section
+    (block
+      (line
+        (h3
+          (heading))))
+    (block
+      (line
+        (word)))))
 
 ================================================================================
 h3 heading with tag
@@ -75,49 +78,53 @@ HELLO *jkl* ~
 --------------------------------------------------------------------------------
 
 (help_file
-  (block
-    (line
-      (h3
-        (heading)
-        (tag
-          (word))))
-    (line
-      (word)
-      (word)
-      (tag
-        (word))))
-  (block
-    (line
-      (word)))
-  (block
-    (line
-      (h3
-        (heading)
-        (tag
-          (word))
-        (word))))
-  (block
-    (line
-      (word)
-      (codeblock
-        (code
-          (line))))
-    (line
-      (h3
-        (heading)
-        (tag
-          (word))
-        (word))))
-  (block
-    (line
-      (word))
-    (line
-      (column_heading
-        (heading
-          (word)
+  (section
+    (block
+      (line
+        (h3
+          (heading)
           (tag
-            (word)))
-        (delimiter)))))
+            (word))))
+      (line
+        (h4
+          (heading
+            (word)
+            (word))
+          (tag
+            (word)))))
+    (block
+      (line
+        (word))))
+  (section
+    (block
+      (line
+        (h3
+          (heading)
+          (tag
+            (word))
+          (word))))
+    (block
+      (line
+        (word)
+        (codeblock
+          (code)))
+      (line
+        (column_heading
+          (heading
+            (word)
+            (tag
+              (word)))
+          (delimiter))))
+    (block
+      (line
+        (word))
+      (line
+        (column_heading
+          (heading
+            (word)
+            (tag
+              (word)))
+          (delimiter))))))
 
 ================================================================================
 column_heading lowercase
@@ -141,7 +148,7 @@ Below
       (word))))
 
 ================================================================================
-column_heading no space before tilde (FIXME)
+column_heading no space before tilde
 ================================================================================
 test~
 
@@ -153,7 +160,10 @@ Below
 (help_file
   (block
     (line
-      (word)))
+      (column_heading
+        (heading
+          (word))
+        (delimiter))))
   (block
     (line
       (word))))
@@ -182,16 +192,18 @@ nvim_ui_try_resize({width}, {height})                   *nvim_ui_try_resize()*
         (delimiter))))
   (block
     (line
-      (word)
-      (word)
-      (argument
-        (word))
-      (word)
-      (argument
-        (word))
-      (word)
-      (tag
-        (word)))
+      (h4
+        (heading
+          (word)
+          (word)
+          (argument
+            (word))
+          (word)
+          (argument
+            (word))
+          (word))
+        (tag
+          (word))))
     (line
       (word)
       (word)))
@@ -223,8 +235,7 @@ column_heading should NOT parse atoms (links, tags, etc.) (FIXME)
     (line
       (word)
       (codeblock
-        (code
-          (line)))))
+        (code))))
   (block
     (line
       (column_heading
@@ -293,7 +304,6 @@ FOO
           (word))
         (word)
         (word))
-      (line)
       (line
         (codespan
           (word))
@@ -306,7 +316,6 @@ FOO
         (word)
         (word)
         (word))
-      (line)
       (line
         (word)
         (word)
@@ -340,6 +349,8 @@ buffer-diagram
       (word)
       (word)
       (word)
+      (word)
+      (word)
       (word))
     (line
       (word)
@@ -352,18 +363,14 @@ buffer-diagram
         (word)))
     (line
       (word)
-      (ERROR
-        (word))
       (word))
     (line
       (word)
-      (ERROR
-        (word))
+      (word)
       (word))
     (line
       (word)
-      (ERROR
-        (word))
+      (word)
       (word))
     (line
       (taglink

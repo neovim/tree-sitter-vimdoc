@@ -40,6 +40,7 @@ an error`.
         (word))
       (word)
       (word)
+      (word)
       (word))
     (line
       (word)
@@ -94,9 +95,12 @@ This ` is a backtick.
       (word)
       (word)
       (word)
-      (word)
       (word))
     (line
+      (word)
+      (word)
+      (word)
+      (word)
       (word)
       (word))
     (line

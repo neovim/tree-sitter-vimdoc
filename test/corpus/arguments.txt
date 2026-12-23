@@ -159,8 +159,6 @@ EXTERNAL *netrw-externapp* {{{2
       (word)
       (word)
       (word)
-      (word)
-      (word)
       (word))
     (line
       (word)
@@ -211,21 +209,23 @@ EXTERNAL *netrw-externapp* {{{2
       (word)
       (word)
       (word)))
-  (block
-    (line
-      (h1
-        (delimiter)
-        (heading
-          (word)
-          (word)
-          (word))
-        (tag
-          (word))
-        (word))))
-  (block
-    (line
-      (h3
-        (heading)
-        (tag
-          (word))
-        (word)))))
+  (section
+    (block
+      (line
+        (h1
+          (delimiter)
+          (heading
+            (word)
+            (word)
+            (word))
+          (tag
+            (word))
+          (word))))
+    (section
+      (block
+        (line
+          (h3
+            (heading)
+            (tag
+              (word))
+            (word)))))))
