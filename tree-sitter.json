@@ -1,21 +1,21 @@
 {
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
   "grammars": [
     {
       "name": "vimdoc",
-      "path": ".",
       "scope": "text.vimdoc",
-      "file-types": [ "txt" ],
+      "path": ".",
+      "file-types": [
+        "txt"
+      ],
       "highlights": "queries/vimdoc/highlights.scm",
       "injections": "queries/vimdoc/injections.scm"
     }
   ],
   "metadata": {
     "version": "4.3.0",
-  "license": "Apache-2.0",
+    "license": "Apache-2.0",
     "description": "Tree-sitter grammar for Vim help files",
-    "links": {
-      "repository": "https://github.com/neovim/tree-sitter-vimdoc"
-    },
     "authors": [
       {
         "name": "Justin M. Keyes",
@@ -29,6 +29,19 @@
         "name": "Thomas Vigouroux",
         "email": "tomvig38@gmail.com"
       }
-    ]
+    ],
+    "links": {
+      "repository": "https://github.com/neovim/tree-sitter-vimdoc"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": false,
+    "java": false,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": false,
+    "zig": false
   }
 }
