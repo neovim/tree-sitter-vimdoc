@@ -15,7 +15,7 @@
 const WS = ' \\t\\r\\n';
 const re = (s) => new RegExp(s.replaceAll('WS', WS));
 
-module.exports = grammar({
+export default grammar({
   name: 'vimdoc',
 
   // Whitespace (incl. newlines) is never part of a node (except inside `code`, which is verbatim).

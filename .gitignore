@@ -7,10 +7,8 @@ build/
 prebuilds/
 node_modules/
 
-# Swift artifacts
-.build/
-
 # Python artifacts
+.venv/
 dist/
 *.egg-info
 *.whl
@@ -22,11 +20,24 @@ dist/
 *.dylib
 *.dll
 *.pc
+*.exp
+*.lib
 
-# Examples
+# Zig artifacts
+.zig-cache/
+zig-cache/
+zig-out/
+
+# Example dirs
 /examples/*/
 
 # Grammar volatiles
 *.wasm
 *.obj
 *.o
+
+# Archives
+*.tar.gz
+*.tgz
+*.zip
+*.jar
