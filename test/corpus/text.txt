@@ -80,6 +80,10 @@ This is DEPRECATED:
 
 This is not DEPRECATED.
 
+Deprecated: use this instead.
+
+Deprecated features
+
 
 --------------------------------------------------------------------------------
 
@@ -111,5 +115,16 @@ This is not DEPRECATED.
       (word)
       (word)
       (word)
+      (word)
+      (word)))
+  (block
+    (line
+      (note)
+      (word)
+      (word)
+      (word)
+      (word)))
+  (block
+    (line
       (word)
       (word))))

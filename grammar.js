@@ -129,7 +129,7 @@ export default grammar({
     // Excludes trailing punctuation, and "]" anywhere (for markdown hyperlinks).
     url: ($) => field('text', alias(/https?:\/\/[^\] \t\r\n]*[^)\].,:~ \t\r\n]/, $.word)),
     note: () => choice('Note:', 'NOTE:', 'Notes:', 'Warning:', 'WARNING:',
-      'Deprecated', 'DEPRECATED:'),
+      'Deprecated:', 'DEPRECATED:'),
     keycode: () => choice(
       /<[-a-zA-Z0-9_]+>/, /<[SCMAD]-.>/, /(CTRL|CTRL-SHIFT|META|ALT)-./,
       /CTRL-(Break|PageUp|PageDown|Insert|Del)/, 'CTRL-{char}',
