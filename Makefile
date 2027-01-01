@@ -1,6 +1,6 @@
 LANGUAGE_NAME := tree-sitter-vimdoc
 HOMEPAGE_URL := https://github.com/neovim/tree-sitter-vimdoc
-VERSION := 4.3.0
+VERSION := 5.0.0
 DESCRIPTION := Tree-sitter grammar for Vim help files
 
 # repository
